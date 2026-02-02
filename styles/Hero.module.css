@@ -1,0 +1,262 @@
+.hero {
+  position: relative;
+  min-height: 92vh;
+  padding: 8.5rem 2rem 4.5rem;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Background image */
+.heroImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+/* Cedars overlay: neutral gray + green tint */
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.88);
+  z-index: 1;
+}
+
+
+.innerContainer {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2.25rem;
+  align-items: center;
+}
+
+/* Left Column */
+.left h1 {
+  font-size: 3.25rem;
+  font-weight: 850;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.25rem;
+  color: #37513D; /* Cedars green */
+}
+
+.subtext {
+  font-size: 1.15rem;
+  line-height: 1.65;
+  color: #2f2f2f;
+  margin-bottom: 1.75rem;
+  max-width: 42rem;
+}
+
+/* CTA buttons */
+.ctaButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+}
+
+.primaryBtn {
+  padding: 0.85rem 2.2rem;
+  background: #37513D; /* Cedars green */
+  color: #FFFFFF;
+  border-radius: 10px;
+  font-weight: 750;
+  text-decoration: none;
+  border: 1px solid rgba(55, 81, 61, 0.25);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.primaryBtn:hover {
+  background: #2f4434; /* darker green */
+  transform: translateY(-1px);
+}
+
+.secondaryBtn {
+  padding: 0.85rem 1.8rem;
+  border: 2px solid rgba(55, 81, 61, 0.85);
+  color: #37513D;
+  border-radius: 10px;
+  font-weight: 750;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.65);
+  transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.secondaryBtn:hover {
+  background: rgba(55, 81, 61, 0.10);
+  border-color: #37513D;
+  transform: translateY(-1px);
+}
+
+.primaryBtn:focus-visible,
+.secondaryBtn:focus-visible {
+  outline: 3px solid rgba(55, 81, 61, 0.25);
+  outline-offset: 3px;
+}
+
+/* Right Column */
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+/* Shared card feel */
+.statsBox,
+.quoteBox {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(145, 145, 145, 0.35); /* palette gray */
+  border-radius: 16px;
+  box-shadow: 0 18px 40px rgba(2, 6, 23, 0.10);
+}
+
+/* Stats Box */
+.statsBox {
+  padding: 1.75rem;
+  text-align: center; /* center everything like you asked */
+}
+
+.statsTitle {
+  font-size: 1.15rem;
+  font-weight: 850;
+  color: #37513D;
+  margin-bottom: 1rem;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+  justify-items: center;
+}
+
+.statItem {
+  width: 100%;
+  padding: 0.9rem 0.75rem;
+  border-radius: 14px;
+
+  display: flex;                 /* ✅ add */
+  flex-direction: column;        /* ✅ add */
+  align-items: center;           /* ✅ now this works */
+  justify-content: center;       /* ✅ add */
+  text-align: center;
+
+  background: rgba(145, 145, 145, 0.10);
+  border: 1px solid rgba(145, 145, 145, 0.25);
+}
+
+.statValue {
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #37513D;
+  margin-bottom: 0.15rem;
+  white-space: nowrap;
+  text-align: center;
+  
+}
+
+.statLabel {
+  font-size: 0.92rem;
+  color: #4b5563;
+}
+
+
+/* Footer line inside stats box */
+.statsFooter {
+  border-top: 1px solid rgba(145, 145, 145, 0.35);
+  padding-top: 0.85rem;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  font-size: 0.88rem;
+  color: #6B7280;
+}
+
+/* Quote Box */
+.quoteBox {
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.quoteBox h2 {
+  font-size: 1.55rem;
+  line-height: 1.2;
+  font-weight: 900;
+  color: #37513D;
+}
+
+.quoteBox p {
+  font-size: 1.02rem;
+  color: #2f2f2f;
+}
+
+/* Benefits: one-line like Vita */
+.benefits {
+  list-style: none;
+  padding: 0;
+  margin-top: 0.85rem;
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  flex-wrap: wrap; /* stays one line on desktop, wraps on mobile */
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.benefits li {
+  color: #374151;
+  white-space: nowrap;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .hero {
+    padding: 7.5rem 1.5rem 4rem;
+    min-height: auto;
+  }
+  .innerContainer {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 1.75rem;
+  }
+  .left h1 {
+    font-size: 2.7rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 7rem 1.25rem 3.5rem;
+  }
+  .left h1 {
+    font-size: 2.15rem;
+  }
+  .ctaButtons {
+    flex-direction: column;
+  }
+  .primaryBtn,
+  .secondaryBtn {
+    width: 100%;
+  }
+  .statsGrid {
+    grid-template-columns: 1fr;
+  }
+}
