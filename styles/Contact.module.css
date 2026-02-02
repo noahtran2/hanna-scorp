@@ -104,6 +104,8 @@
   font-size: 1rem;
   outline: none;
   background: #fff;
+  color: #111827;              /* typed text */
+  caret-color: #111827;        /* cursor */
 }
 
 .textarea {

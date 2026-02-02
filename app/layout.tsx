@@ -4,8 +4,8 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
 export const metadata = {
-  title: "Hanna",
-  description: "Jason's LLC portfolio built with Next.js by Noah Tran",
+  title: "Cedars",
+  description: "Cedars Collect, Co built with Next.js by Noah Tran",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
