@@ -1,18 +1,11 @@
 .navbar {
   position: fixed;
   top: 0;
-  left: 0;          /* ✅ add */
-  right: 0;         /* ✅ add */
-  width: 100vw;     /* ✅ change from 100% */
-  max-width: 100vw; /* ✅ add */
-
+  width: 100%;
   background: #F1F1F1;
   border-bottom: 1px solid #E5E7EB;
   box-shadow: 0 2px 4px rgba(0,0,0,0.05);
   z-index: 1000;
-
-  padding-top: env(safe-area-inset-top, 0px);
-  box-sizing: border-box; /* ✅ add */
 }
 
 .container {
@@ -22,34 +15,35 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-
-  /* helps prevent weird overflow */
-  min-width: 0;
 }
 
-/* Logo (IMAGE ONLY) */
+/* Logo (text-only: "Cedars") */
 .logo {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   text-decoration: none;
-  padding: 4px 8px;
-  background: #ffffff;
-  border: 1px solid rgba(0,0,0,0.06);
-  border-radius: 8px;
 }
 
-.logoImg {
-  height: 44px;
-  width: auto;
+.logoMain {
+  font-size: 1.55rem;
+  font-weight: 900;
+  letter-spacing: 0.10em; /* slightly tighter = cleaner */
+  text-transform: uppercase;
+  color: #37513D;
+  line-height: 1;
+}
+
+/* subtle brand underline (optional but looks more custom) */
+.logoMain::after {
+  content: "";
   display: block;
-  object-fit: contain;
+  height: 2px;
+  width: 34px;
+  margin-top: 0.28rem;
+  background: #37513D;
+  border-radius: 999px;
+  opacity: 0.9;
 }
-
-
-
-
-
-
 
 /* Links */
 .links {
@@ -65,9 +59,6 @@
   font-weight: 600;
   font-size: 1rem;
   transition: color 0.2s;
-
-  /* slightly nicer tap target */
-  padding: 0.35rem 0.15rem;
 }
 
 /* underline animation for normal links */
@@ -100,12 +91,6 @@
   font-size: 1rem;
   transition: background 0.2s, transform 0.15s ease;
   border: 1px solid rgba(55, 81, 61, 0.25);
-
-  /* tap target */
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .cta:hover {
@@ -121,10 +106,6 @@
   border: none;
   cursor: pointer;
   color: #111827;
-
-  /* tap target */
-  min-width: 44px;
-  min-height: 44px;
 }
 
 /* Mobile */
@@ -134,7 +115,7 @@
   }
 
   .logoMain {
-    font-size: 1.35rem;
+    font-size: 1.35rem; /* slightly smaller on mobile */
   }
 
   .logoMain::after {
@@ -151,32 +132,19 @@
     flex-direction: column;
     align-items: flex-start;
     position: absolute;
-
-    /* important: keep dropdown fully on-screen */
-    left: 1.25rem;
+    top: 66px; /* fits the slimmer navbar */
     right: 1.25rem;
-    width: auto;
-    max-width: calc(100vw - 2.5rem);
-
-    top: calc(66px + env(safe-area-inset-top, 0px));
     background: #FFFFFF;
     border: 1px solid #E5E7EB;
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     padding: 1rem;
     gap: 1rem;
     border-radius: 12px;
-
-    /* prevents a single long item from forcing overflow */
-    min-width: 0;
+    min-width: 200px;
   }
 
   .links.show {
     display: flex;
-  }
-
-  .links a {
-    width: 100%;
-    padding: 0.75rem 0.5rem;
   }
 
   .cta {

@@ -13,16 +13,8 @@ export default function Navbar() {
       <div className={styles.container}>
         {/* Logo */}
         <Link href="/" className={styles.logo} onClick={() => setOpen(false)}>
-          <Image
-            src="/images/cedars-logo.jpeg"
-            alt="Cedars Collect Co"
-            width={420}
-            height={120}
-            priority
-            className={styles.logoImg}
-          />
+          <span className={styles.logoMain}>Cedars</span>
         </Link>
-
 
 
         {/* Hamburger (mobile only) */}
