@@ -64,10 +64,7 @@ export default function Hero() {
                 <div className={styles.statLabel}>Systems & Support</div>
               </div>
             </div>
-            <div className={styles.statsFooter}>
-              <span>● Property operations services</span>
-              <span>● Contractor & vendor compliance</span>
-            </div>
+            
           </div>
 
           {/* Consultation Box (replaces “Quick Quote”) */}
